@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPI Learning Dashboard</title>
+  <meta name="description" content="21-day Protein–Protein Interaction model learning dashboard with Korean, Chinese, and English support.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=Manrope:wght@400;550;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" id="brandMark">PPI Lab</div>
+        <a class="home-link" id="homeLink" href="../index.html">Home</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 id="heroTitle">21-day Protein–Protein Interaction model track</h1>
+        <p id="heroSubtitle">From classical baselines to ESM-2 / ESM-C — aligned with the PPI gold standard table.</p>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat">
+          <span class="stat-value" id="statDoneValue">0/21</span>
+          <span class="stat-label" id="statDoneLabel">Days completed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statW1Value">0/7</span>
+          <span class="stat-label" id="statW1Label">Week 1</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statW2Value">0/7</span>
+          <span class="stat-label" id="statW2Label">Week 2</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statW3Value">0/7</span>
+          <span class="stat-label" id="statW3Label">Week 3</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="filters">
+      <button type="button" class="filter-btn" id="filterAll" data-filter="all" aria-pressed="true">All 21 days</button>
+      <button type="button" class="filter-btn" id="filterW1" data-filter="w1" aria-pressed="false">Week 1</button>
+      <button type="button" class="filter-btn" id="filterW2" data-filter="w2" aria-pressed="false">Week 2</button>
+      <button type="button" class="filter-btn" id="filterW3" data-filter="w3" aria-pressed="false">Week 3</button>
+      <button type="button" class="action-btn" id="resetBtn">Reset progress</button>
+    </div>
+
+    <section class="board">
+      <aside class="panel">
+        <div class="panel-head">
+          <h2 id="scheduleTitle">Schedule</h2>
+        </div>
+        <ul class="day-list" id="dayList"></ul>
+      </aside>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2 id="detailTitle">Day detail</h2>
+        </div>
+        <div class="detail" id="detailPanel">
+          <div class="detail-top">
+            <span class="pill" id="phasePill">Foundations</span>
+            <span class="pill" id="donePill">•</span>
+          </div>
+          <h3 id="dayHeading">Day 1</h3>
+          <p class="focus" id="dayFocus"></p>
+
+          <div id="modelsWrap" hidden>
+            <p class="section-label" id="modelsLabel">Models</p>
+            <div class="models" id="modelChips"></div>
+          </div>
+
+          <p class="section-label" id="readLabel">Read</p>
+          <ul class="checklist" id="readList"></ul>
+
+          <p class="section-label" id="doLabel">Do</p>
+          <ul class="checklist" id="doList"></ul>
+
+          <div class="outcome">
+            <strong id="outcomeLabel">Outcome</strong>
+            <div id="outcomeText"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="action-btn primary" id="toggleDone">Mark complete</button>
+            <button type="button" class="action-btn" id="prevDay">Previous</button>
+            <button type="button" class="action-btn" id="nextDay">Next</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="benchmark">
+      <div class="benchmark-head">
+        <div>
+          <h2 id="benchmarkTitle">PPI gold standard table</h2>
+          <p id="benchmarkNote"></p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="benchHead"></thead>
+          <tbody id="benchBody"></tbody>
+        </table>
+      </div>
+
+      <div class="status-grid">
+        <div class="status-card" id="weekCard1">
+          <h3>Week 1</h3>
+          <p></p>
+        </div>
+        <div class="status-card" id="weekCard2">
+          <h3>Week 2</h3>
+          <p></p>
+        </div>
+        <div class="status-card" id="weekCard3">
+          <h3>Week 3</h3>
+          <p></p>
+        </div>
+      </div>
+
+      <div class="status-card" style="margin-top: 0.75rem">
+        <h3 id="statusTitle">Current status</h3>
+        <ul class="status-list" id="statusList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
