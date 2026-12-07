@@ -35,15 +35,19 @@
   let state = loadState();
 
   function save() {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        lang: state.lang,
-        filter: state.filter,
-        activeDay: state.activeDay,
-        done: state.done,
-      }),
-    );
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          lang: state.lang,
+          filter: state.filter,
+          activeDay: state.activeDay,
+          done: state.done,
+        }),
+      );
+    } catch {
+      // Persistence is optional: keep in-memory UI working if storage is blocked or full.
+    }
   }
 
   const $ = (sel) => document.querySelector(sel);
